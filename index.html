@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Bayu Anggoro</title>
+    <style>
+        /* --- RESET & FONTS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            background-color: #1e293b;
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 600px;
+        }
+
+        /* --- CONTAINER --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 80px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            border-bottom: 4px solid #38bdf8;
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+
+        /* --- TIMELINE CARD --- */
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #38bdf8;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateX(5px);
+        }
+
+        .card h3 {
+            color: #0f172a;
+            font-size: 1.3rem;
+        }
+
+        .card .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .card ul {
+            margin-left: 1.2rem;
+            padding-top: 0.5rem;
+        }
+
+        /* --- GRID (Hasil Karya) --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .portfolio-img {
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+
+        .portfolio-info h3 {
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .portfolio-info p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #1e293b;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .navbar { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Bayu.Dev</div>
+            <ul class="nav-links">
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#pendidikan">Pendidikan</a></li>
+                <li><a href="#pengalaman">Pengalaman</a></li>
+                <li><a href="#karya">Hasil Karya</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="tentang">
+        <h1>Bayu Anggoro</h1>
+        <p>Pelajar & Pengembang Kreatif yang tertarik dalam dunia pemrograman, pengelolaan data, serta analisis teknologi digital.</p>
+    </section>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <div class="container">
+
+        <!-- PENDIDIKAN -->
+        <section id="pendidikan">
+            <h2>Pendidikan</h2>
+            
+            <div class="card">
+                <h3>Sekolah Menengah Atas (SMA) / Sederajat</h3>
+                <div class="meta">Fokus Informatika & Ilmu Alam | 2024 - Sekarang</div>
+                <p>Aktif mempelajari kurikulum teknologi informasi, algoritma dasar komputer, serta topik sains sains dan logika matematika.</p>
+            </div>
+
+            <div class="card">
+                <h3>Sekolah Menengah Pertama (SMP)</h3>
+                <div class="meta">Lulus Tahun 2024</div>
+                <p>Mulai mengembangkan minat di bidang komputer dan aktif dalam berbagai kegiatan kelompok serta pembelajaran teknologi dasar.</p>
+            </div>
+        </section>
+
+        <!-- PENGALAMAN KERJA / ORGANISASI -->
+        <section id="pengalaman">
+            <h2>Pengalaman Kerja & Akademis</h2>
+            
+            <div class="card">
+                <h3>Ketua Tim Proyek Pengembangan</h3>
+                <div class="meta">Tugas Proyek Kelompok Akademis</div>
+                <p>Memimpin dan mengoordinasikan tim dalam merancang alur logika, pembagian tugas pembuatan program, serta penyusunan materi presentasi akhir untuk evaluasi sumatif.</p>
+            </div>
+
+            <div class="card">
+                <h3>Kolaborator Riset Studi Kasus</h3>
+                <div class="meta">Analisis Kelompok Digital</div>
+                <p>Bekerja sama dalam tim untuk menganalisis studi kasus nyata di bidang keamanan digital, mengidentifikasi kerentanan sistem, serta merumuskan solusi pencegahan yang efektif.</p>
+            </div>
+        </section>
+
+        <!-- HASIL KARYA -->
+        <section id="karya">
+            <h2>Hasil Karya</h2>
+            <div class="portfolio-grid">
+                
+                <!-- Proyek 1 -->
+                <div class="portfolio-item">
+                    <div class="portfolio-img">Interactive Game Project</div>
+                    <div class="portfolio-info">
+                        <h3>Proyek Game: Labirin</h3>
+                        <p>Aplikasi game interaktif yang dibangun menggunakan logika pergerakan sprite, deteksi tabrakan (collision), dan sistem rintangan dinamis.</p>
+                    </div>
+                </div>
+
+                <!-- Proyek 2 -->
+                <div class="portfolio-item">
+                    <div class="portfolio-img">Digital Concept & Infografis</div>
+                    <div class="portfolio-info">
+                        <h3>Perancangan Infografis "Cashless City"</h3>
+                        <p>Desain visual dan konseptual mengenai masa depan integrasi sistem pembayaran digital non-tunai yang aman dan efisien bagi masyarakat urban.</p>
+                    </div>
+                </div>
+
+                <!-- Proyek 3 -->
+                <div class="portfolio-item">
+                    <div class="portfolio-img">Cyber Security Analysis</div>
+                    <div class="portfolio-info">
+                        <h3>Analisis Kasus Kebocoran Data</h3>
+                        <p>Makalah materi analisis mengenai insiden keamanan siber pada institusi perbankan, lengkap dengan solusi preventif manajemen basis data.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Bayu Anggoro. Dibuat dengan kode HTML & CSS murni.</p>
+    </footer>
+
+</body>
+</html>
